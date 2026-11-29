@@ -223,4 +223,50 @@ function AddTwoNumbers(L1,L2){
 
 }
 
-export { numberGenerator , removeSpecificElements ,  reverseLinkedList , cloneLinkedList , checkCirlcularLinkedList , getCenteralNode , palidromeLinkedList ,removeDuplicateElements , evenOddLinkedList , AddTwoNumbers}
+// NEED TO IMPLEMENT THIS 
+function mergeLinkedList(linkedList1, linkedList2) { // here L1 and L2 are the linkedList
+    // CORNER CASES
+    L1 = linkedList1.head
+    L2 = linkedList2.head
+    if(L1 == null && L2==null ) return null
+    if(L1 == null) return L2
+    if(L2 == null) return L1
+
+    // BASE CONDITIONS
+    let sentinalNode = new Node()
+    currNode=sentinalNode
+    while(L1 != null && L2 != null){
+        if(L1.value < L2.value){
+            currNode.next=L1
+            L1=L1.next
+        }else{
+            currNode.next=L2
+            L2=L2.next
+        }
+        currNode = currNode.next
+    }
+
+}
+
+function swapElementLinkedList(linkedList){
+    if(linkedList.head == null || linkedList.head.next == null ) return linkedList
+    let sentialNode = new Node()
+    sentialNode.next = linkedList.head
+    let currNode = linkedList.head
+    let prev =sentialNode
+
+    let sentinalHeadNode = new Node()
+    sentinalHeadNode.next = linkedList.head.next
+    
+    while(currNode!= null && currNode.next != null){
+        let temp = currNode.next
+        currNode.next = temp.next
+        temp.next =currNode
+        currNode= currNode.next
+        prev.next = temp
+        prev = prev.next.next 
+    }
+    linkedList.head = sentinalHeadNode.next
+    return linkedList
+}
+export { numberGenerator , removeSpecificElements ,  reverseLinkedList , cloneLinkedList , checkCirlcularLinkedList , getCenteralNode , palidromeLinkedList ,removeDuplicateElements , evenOddLinkedList , AddTwoNumbers ,swapElementLinkedList}

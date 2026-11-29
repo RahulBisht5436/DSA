@@ -1,5 +1,5 @@
 import { linkList } from "./baseLinkedList.js";
-import { removeDuplicateElements ,AddTwoNumbers , numberGenerator,  reverseLinkedList ,  removeSpecificElements , evenOddLinkedList}  from "./addtionalFunctionality.js"
+import { removeDuplicateElements ,AddTwoNumbers , swapElementLinkedList, numberGenerator,  reverseLinkedList ,  removeSpecificElements , evenOddLinkedList}  from "./addtionalFunctionality.js"
 
 let customLinkedList = new linkList(1)
 customLinkedList.addNode(2)
@@ -24,4 +24,4 @@ customLinkedList2.addNode(1)
 // console.log(reverseLinkedList(customLinkedList))
 // evenOddLinkedList(customLinkedList).printLinkedList()
 
-AddTwoNumbers(customLinkedList,customLinkedList2).printLinkedList()
+swapElementLinkedList(customLinkedList).printLinkedList()
