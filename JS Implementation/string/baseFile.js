@@ -1,4 +1,4 @@
-import {lastWordLength ,anagramCheck, onePasslastWordLength , wordsConrainer , stonesAndJewells ,  getVovelsAndConsonants } from './functionFile.js'
+import {lastWordLength ,anagramCheck, onePasslastWordLength , wordsConrainer , stonesAndJewells ,  getVovelsAndConsonants , isoMorphicCheck} from './functionFile.js'
 
 
-console.log(anagramCheck("rahull","Rlalhua"))
+console.log(isoMorphicCheck("abc","aac"))

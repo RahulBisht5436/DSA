@@ -122,6 +122,32 @@ function anagramCheck(str1,str2){
     return true 
 }
 
-export { anagramCheck, lastWordLength, onePasslastWordLength, wordsConrainer, stonesAndJewells , getVovelsAndConsonants}
+function isoMorphicCheck(str1,str2){
+
+    if (str1.length != str2.length) return false
+    let isomorphicMap = new Map()
+    let usedCharacter = [ ]
+    
+    for( let i =0 ; i <= str1.length-1 ; i++ ){
+        
+        if(isomorphicMap.get(str1[i]) && isomorphicMap.get(str1[i]) != str2[i] ) return false
+        
+        if(!isomorphicMap.get(str1[i]) &&  usedCharacter.includes(str2[i]) ) return false
+
+        usedCharacter.push(str2[i])
+        isomorphicMap.set(str1[i],str2[i])
+    }
+    
+    for( let j =0 ; j <= str1.length-1 ; j++ ){
+        
+        if( str2[j] != isomorphicMap.get(str1[j]) ) return false
+
+    }
+
+    return true
+
+}
+
+export { anagramCheck, isoMorphicCheck , lastWordLength, onePasslastWordLength, wordsConrainer, stonesAndJewells , getVovelsAndConsonants}
 
  
