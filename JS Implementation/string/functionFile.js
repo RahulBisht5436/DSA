@@ -92,8 +92,36 @@ function getVovelsAndConsonants(str) {
     }
 
     return maxConsonants + maxVowels
+
+
 }
 
-export { lastWordLength, onePasslastWordLength, wordsConrainer, stonesAndJewells , getVovelsAndConsonants}
+function anagramCheck(str1,str2){
+    
+    if(str1.length != str2.length ) return false
+    str1 = str1.toLowerCase()
+    str2 = str2.toLowerCase()
+    let arrangedObj = {}
+    for(let i = 0 ; i<= str1.length -1 ; i++){
+        if(!arrangedObj[str1[i]]){
+            arrangedObj[str1[i]]=1
+        }else{
+            arrangedObj[str1[i]]+=1
+        }
+    }
+
+    for(let j =0 ; j<=str2.length -1 ; j++){
+        console.log(arrangedObj)
+        if(!arrangedObj[str2[j]] || arrangedObj[str2[j]] == 0  ){
+        
+            return false
+        }
+        arrangedObj[str2[j]]-=1
+    }
+
+    return true 
+}
+
+export { anagramCheck, lastWordLength, onePasslastWordLength, wordsConrainer, stonesAndJewells , getVovelsAndConsonants}
 
  
